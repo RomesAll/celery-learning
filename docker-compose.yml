@@ -1,0 +1,31 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    hostname: rabbitmq
+    container_name: rabbitmq
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+    environment:
+      - RABBITMQ_DEFAULT_USER:guest
+      - RABBITMQ_DEFAULT_PASS:guest
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - dbnet
+
+#  celery:
+#    build: ./project
+#    command: celery worker --app=core --loglevel=info
+#    volumes:
+#      - ./project:/usr/src/app
+#    environment:
+#      - CELERY_BROKER=redis://redis:6379/0
+#      - CELERY_BACKEND=redis://redis:6379/0
+#    depends_on:
+#      - web
+#      - redis
+
+networks:
+  dbnet:
+    driver: bridge
